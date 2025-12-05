@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: kpi-module-test
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+  sql:
+    init:
+      mode: never
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+server:
+  servlet:
+    context-path: /api/v1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus, health, info
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4317
+        step: 10s
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+api:
+  external:
+    url: ${API_URL:http://test-api.example.com}
+    token: ${API_TOKEN:glsa_o3eV5rZ13IozTK9Nw2za0SxINfoVuBdM_09f94380}
+    siteId: ${API_SITE_ID:PBFA97CFB590B2093}
+    grafanaUrl: ${GRAFANA_URL:http://localhost:3000}
+    grafanaToken: ${GRAFANA_TOKEN:glsa_o3eV5rZ13IozTK9Nw2za0SxINfoVuBdM_09f94380}
+    grafanaDatasource: ${GRAFANA_DATASOURCE:PBFA97CFB590B2093}
+
+crypto:
+  key: R0kQgfwsAs64xEoINIUhy8s0tda0tFXjhKAlQwOlEZ0=
+  iv: 43oA3YbeF6/UDUkCMXhF7A==
+
+scheduler:
+  cronExpression: 0 0 * * * *
+  ftpCron: 0 0 0 * * *
+  poolSize: 2
+  maxAttempts: 2
+  retryDelay: 1000
+
+logging:
+  level:
+    org.springframework.jdbc.datasource.init.ScriptUtils: DEBUG
+    com.sixbell.monitoring.modulekpi.api: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

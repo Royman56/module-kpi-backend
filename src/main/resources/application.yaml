@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: kpi-module
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+  datasource:
+    url: ${POSTGRES_URL} #jdbc:postgresql://localhost:5432/tu_base_de_datos
+    username: ${POSTGRES_USERNAME}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    defer-datasource-initialization: true
+
+server:
+  servlet:
+    context-path: /api/v1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus, health, info
+  otlp:
+    metrics:
+      export:
+        url: ${MANAGEMENT_OTLP_METRICS_EXPORT_URL}
+        step: 10s
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+api:
+  external:
+    url: ${EXTERNAL_API_URL}
+    token: ${EXTERNAL_API_TOKEN}
+    siteId: ${EXTERNAL_SITE_ID}
+    grafanaUrl: ${GRAFANA_API_URL:http://localhost:3000}
+    grafanaToken: ${GRAFANA_API_TOKEN:glsa_o3eV5rZ13IozTK9Nw2za0SxINfoVuBdM_09f94380}
+    grafanaDatasource: ${GRAFANA_API_DATASOURCE:PBFA97CFB590B2093}
+
+crypto:
+  key: ${CRYPTO_KEY}
+  iv: ${CRYPTO_IV}
+
+scheduler:
+  cronExpression: ${SCHEDULER_CRON_EXPRESSION:0 0 * * * *}  # Intervalo de ejecución
+  ftpCron: ${SCHEDULER_FTP_CRON:0 0 0 * * *}
+  poolSize: ${SCHEDULER_POOL_SIZE:5}        # Número de hilos en el pool
+  maxAttempts: ${SCHEDULER_MAX_ATTEMPTS:3}     # Número máximo de reintentos
+  retryDelay: ${SCHEDULER_RETRY_DELAY:5000}    # Tiempo de espera entre intentos
+
+logging:
+  level:
+    org.springframework.jdbc.datasource.init.ScriptUtils: DEBUG
